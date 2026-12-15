@@ -1,0 +1,39 @@
+name: 4-Pillar QA Kit CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify-all-pillars:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Mono, .NET 8, Android build-tools & ADB
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            mono-devel mono-utils dotnet-sdk-8.0 openjdk-21-jdk \
+            zipalign apksigner adb python3
+
+      - name: Install ilspycmd 8.2.0
+        run: |
+          dotnet tool install -g ilspycmd --version 8.2.0
+          echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
+
+      - name: Restore executable bits for shell scripts
+        run: chmod +x scripts/*.sh demo/tests/*.sh env.example.sh
+
+      - name: Run 11-tool environment check
+        run: ./scripts/check_env.sh
+
+      - name: Shell syntax lint (bash -n)
+        run: |
+          bash -n scripts/*.sh demo/tests/*.sh env.example.sh
+
+      - name: Execute full 4-pillar verification + Mock ADB suite
+        run: ./scripts/run_all_demos.sh
