@@ -1,0 +1,65 @@
+{
+  "hooks": [
+    {
+      "id": "hook_app_create",
+      "kind": "postfix_void",
+      "targetType": "SyntheticApp.AppRuntime",
+      "targetMethod": "OnCreate",
+      "targetParamCount": 0,
+      "hookType": "SamplePlugin.PluginEntry",
+      "hookMethod": "OnAppCreated",
+      "argIndices": []
+    },
+    {
+      "id": "hook_input_guard",
+      "kind": "prefix_bool_return",
+      "targetType": "SyntheticApp.InputCanvas",
+      "targetMethod": "OnInputUpdate",
+      "targetParamCount": 0,
+      "hookType": "SamplePlugin.PluginEntry",
+      "hookMethod": "ShouldBlockInput",
+      "argIndices": []
+    },
+    {
+      "id": "hook_save_state",
+      "kind": "postfix_void",
+      "targetType": "SyntheticApp.AppRuntime",
+      "targetMethod": "SaveState",
+      "targetParamCount": 2,
+      "hookType": "SamplePlugin.PluginEntry",
+      "hookMethod": "OnSaveState",
+      "argIndices": [0, 1, 2]
+    },
+    {
+      "id": "hook_action_init",
+      "kind": "postfix_void",
+      "targetType": "SyntheticApp.ActionSession",
+      "targetMethod": "Init",
+      "targetParamCount": 1,
+      "hookType": "SamplePlugin.PluginEntry",
+      "hookMethod": "OnActionInit",
+      "argIndices": [0]
+    },
+    {
+      "id": "hook_modify_delta",
+      "kind": "prefix_modify_arg",
+      "targetType": "SyntheticApp.ActionSession",
+      "targetMethod": "ApplyDelta",
+      "targetParamCount": 2,
+      "hookType": "SamplePlugin.PluginEntry",
+      "hookMethod": "ModifyDeltaAmount",
+      "argIndices": [0, 1],
+      "modifyParamIndex": 0
+    },
+    {
+      "id": "hook_main_screen_init",
+      "kind": "prefix_void",
+      "targetType": "SyntheticApp.MainScreen",
+      "targetMethod": "Init",
+      "targetParamCount": 0,
+      "hookType": "SamplePlugin.PluginEntry",
+      "hookMethod": "OnMainScreenInit",
+      "argIndices": [0]
+    }
+  ]
+}

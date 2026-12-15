@@ -1,0 +1,39 @@
+{
+  "uiFiles": [
+    "plugin/SamplePlugin.cs"
+  ],
+  "sourceDirs": [
+    "plugin",
+    "../l3-bus"
+  ],
+  "forbiddenDrawCalls": [
+    "CaptureSnapshot(",
+    "CaptureVillageBuildings(",
+    "EnsureAllEntries("
+  ],
+  "forbiddenGlyphs": [
+    "▴",
+    "▾",
+    "✓"
+  ],
+  "forbidFontStyleBold": true,
+  "requiredUiSnippets": [
+    {
+      "name": "NineSliceBorders",
+      "needle": "bWin = 3 * PixelMul;",
+      "detail": "border < texSize / 2 invariant"
+    }
+  ],
+  "pluginDll": "../build/SamplePlugin.dll",
+  "allowedAssemblyRefs": [
+    "mscorlib",
+    "System",
+    "UnityEngine",
+    "SyntheticTarget"
+  ],
+  "patchedDll": "../build/SyntheticTarget.patched.dll",
+  "hooksManifest": "hooks.json",
+  "resolveDirs": [
+    "../build"
+  ]
+}
