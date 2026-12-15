@@ -1,5 +1,7 @@
 # android-mono-qa-kit
 
+[![4-Pillar QA Kit CI](https://github.com/SXZCLM/android-mono-qa-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/SXZCLM/android-mono-qa-kit/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 **Minimal-Invasive IL Patching, Selective APK Repacking, Headless Mono L1 Gate, and Non-Click L3 Telemetry QA Toolkit for Legacy Android/Unity (Mono) Applications.**
 
 > **English Summary** — Born from maintaining and testing a legacy Unity 5.4 / Mono (`.NET v2.0.50727`) Android application on Android 11 (SELinux `Enforcing`), this standalone, sanitized toolkit extracts four reusable engineering pillars with **zero third-party binaries or proprietary assets**:
