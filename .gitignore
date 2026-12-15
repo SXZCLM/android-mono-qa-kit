@@ -1,0 +1,26 @@
+# Build & test artifacts
+build/
+dist/
+.l3_pull/
+*.dll
+*.exe
+*.apk
+*.idsig
+*.jks
+*.keystore
+
+# .NET build output
+patcher/bin/
+patcher/obj/
+
+# Local secrets & overrides
+.env
+.env.local
+env.local.sh
+
+# OS & editor junk
+.DS_Store
+__pycache__/
+*.pyc
+*.log
+*.tmp
