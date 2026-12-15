@@ -13,16 +13,21 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Mono, .NET 8, Android build-tools & ADB
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Install Mono, JDK, Android build-tools & ADB
         run: |
           sudo apt-get update
           sudo apt-get install -y \
-            mono-devel mono-utils dotnet-sdk-8.0 openjdk-21-jdk \
+            mono-devel mono-utils openjdk-21-jdk \
             zipalign apksigner adb python3
 
-      - name: Install ilspycmd 8.2.0
+      - name: Install ilspycmd 9.1.0.7988 (.NET 8)
         run: |
-          dotnet tool install -g ilspycmd --version 8.2.0
+          dotnet tool install -g ilspycmd --version 9.1.0.7988
           echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
 
       - name: Restore executable bits for shell scripts
